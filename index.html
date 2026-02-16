@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Supply Chain Inventory Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Supply Chain Inventory Tracker</h1>
+      <p>Track inventory that is ordered, received, used, quarantined, and more.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Add Inventory Batch</h2>
+        <form id="inventory-form">
+          <div class="grid">
+            <label>
+              Item Name
+              <input type="text" id="item-name" required placeholder="e.g., Nitrile Gloves" />
+            </label>
+
+            <label>
+              SKU / Code
+              <input type="text" id="sku" required placeholder="e.g., GLV-100-M" />
+            </label>
+
+            <label>
+              Quantity
+              <input type="number" id="quantity" min="1" value="1" required />
+            </label>
+
+            <label>
+              Unit
+              <input type="text" id="unit" required placeholder="e.g., boxes" />
+            </label>
+
+            <label>
+              Supplier
+              <input type="text" id="supplier" placeholder="e.g., Acme Medical" />
+            </label>
+
+            <label>
+              Initial Status
+              <select id="status" required></select>
+            </label>
+          </div>
+
+          <button type="submit">Add Batch</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <h2>Inventory Batches</h2>
+          <div class="controls">
+            <label>
+              Filter by Status
+              <select id="status-filter"></select>
+            </label>
+            <button id="clear-data" class="danger" type="button">Clear All Data</button>
+          </div>
+        </div>
+
+        <div id="summary" class="summary"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Batch</th>
+                <th>Item</th>
+                <th>SKU</th>
+                <th>Qty</th>
+                <th>Status</th>
+                <th>Supplier</th>
+                <th>Last Updated</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Status History</h2>
+        <ul id="history-list" class="history"></ul>
+      </section>
+    </main>
+
+    <template id="row-template">
+      <tr>
+        <td class="batch-id"></td>
+        <td class="item-name"></td>
+        <td class="sku"></td>
+        <td class="qty"></td>
+        <td class="status"></td>
+        <td class="supplier"></td>
+        <td class="updated"></td>
+        <td class="actions"></td>
+      </tr>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
